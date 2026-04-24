@@ -116,7 +116,12 @@ button { font-family: inherit; }
   align-items: center;
   gap: 10px;
   padding: 4px 8px;
+  border-radius: 10px;
+  transition: background 0.15s;
+  user-select: none;
 }
+.brand:hover { background: var(--surface-alt); }
+.brand:active { transform: scale(0.98); }
 .brand-mark {
   width: 36px;
   height: 36px;
@@ -2003,27 +2008,44 @@ button { font-family: inherit; }
   .mh-brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
+    flex-shrink: 0;
   }
   .mh-brand .brand-mark {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     padding: 3px;
   }
+  .mh-brand-text {
+    font-family: 'Pretendard Variable', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .mh-brand-text .accent { color: var(--accent); }
   .mh-store {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 12px 6px 8px;
+    gap: 7px;
+    padding: 6px 10px 6px 7px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: -0.015em;
     color: var(--ink);
     cursor: pointer;
     transition: border-color 0.15s;
+    max-width: 140px;
+    overflow: hidden;
+  }
+  .mh-store span:not(.mh-store-caret) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .mh-store:hover, .mh-store:active { border-color: var(--border-strong); }
   .mh-store-dot {
@@ -2195,7 +2217,7 @@ button { font-family: inherit; }
 
   <!-- ============ SIDEBAR (desktop) ============ -->
   <aside class="sidebar">
-    <div class="brand">
+    <div class="brand" onclick="goHome()" style="cursor: pointer;" title="홈으로">
       <div class="brand-mark">
         <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
           <!-- 둥근 프레임 (네이비) -->
@@ -2256,7 +2278,7 @@ button { font-family: inherit; }
     <!-- Mobile header -->
     <div class="mobile-header">
       <div class="mh-row">
-        <div class="mh-brand">
+        <div class="mh-brand" onclick="goHome()" style="cursor: pointer;" title="홈으로">
           <div class="brand-mark">
             <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
               <path d="M 14 8 L 50 8 Q 56 8 56 14 L 56 50 Q 56 56 50 56 L 14 56 Q 8 56 8 50 L 8 14 Q 8 8 14 8 Z" fill="none" stroke="#1E3A5F" stroke-width="4.5" stroke-linecap="round"/>
@@ -2268,6 +2290,7 @@ button { font-family: inherit; }
               <path d="M 48 34 L 53 35 L 52 40" fill="none" stroke="#2E9B63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
+          <div class="mh-brand-text">마이<span class="accent">마진</span></div>
         </div>
         <button class="mh-store">
           <div class="mh-store-dot">갑</div>
@@ -3085,6 +3108,15 @@ button { font-family: inherit; }
     renderSidebarNav();
     renderMobileTabs();
   }
+
+  // 로고 클릭 시 현재 모드에 맞는 홈으로 이동
+  window.goHome = function() {
+    const homeView = currentMode === 'owner' ? 'owner-home' : 'staff-home';
+    goView(homeView);
+  };
+
+  // goView도 전역에 노출 (HTML onclick에서 호출 가능하도록)
+  window.goView = goView;
 
   function setMode(mode) {
     currentMode = mode;
